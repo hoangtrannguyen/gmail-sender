@@ -1,0 +1,7 @@
+node_modules/
+.env
+data.db
+temp/attachments/*
+!temp/attachments/.gitkeep
+*.log
+.DS_Store

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SendEmail Tool - Gửi Gmail Hàng Loạt</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- Login Screen -->
+<div id="login-screen" class="login-screen">
+  <div class="login-card">
+    <div class="logo-icon">📧</div>
+    <h1>SendEmail Tool</h1>
+    <p class="subtitle">Công cụ gửi Gmail hàng loạt</p>
+    <form id="login-form" onsubmit="return false;">
+      <div class="form-group">
+        <label class="form-label">Mật khẩu</label>
+        <input class="form-input" type="password" id="login-password" placeholder="Nhập mật khẩu ứng dụng" autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary w-full btn-lg" style="width:100%;margin-top:8px" onclick="login(document.getElementById('login-password').value)">Đăng nhập</button>
+    </form>
+    <p class="text-muted text-sm" style="text-align:center;margin-top:16px">
+      Sử dụng <code>APP_PASSWORD_HASH</code> từ file <code>.env</code> để đặt mật khẩu.
+    </p>
+  </div>
+</div>
+
+<!-- Main App Layout -->
+<div id="app-layout" class="app-layout hidden">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span>📧</span>
+      <span>SendEmail</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-page="dashboard">
+        <span class="icon">📊</span>
+        <span>Tổng quan</span>
+      </div>
+      <div class="nav-item" data-page="contacts">
+        <span class="icon">👥</span>
+        <span>Danh bạ</span>
+      </div>
+      <div class="nav-item" data-page="templates">
+        <span class="icon">📝</span>
+        <span>Mẫu email</span>
+      </div>
+      <div class="nav-item" data-page="campaigns">
+        <span class="icon">🚀</span>
+        <span>Chiến dịch</span>
+      </div>
+      <div class="nav-item" data-page="send">
+        <span class="icon">✉️</span>
+        <span>Gửi đơn</span>
+      </div>
+      <div class="nav-item" data-page="settings">
+        <span class="icon">⚙️</span>
+        <span>Cài đặt</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="text-sm text-muted" style="margin-bottom:8px">
+        Gmail: <span id="sidebar-gmail">Chưa cấu hình</span>
+      </div>
+      <button class="btn btn-secondary btn-sm w-full" onclick="logout()">Đăng xuất</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div id="main-content" class="page-body">
+      <!-- Dynamic content loaded here -->
+    </div>
+  </main>
+</div>
+
+<script src="/js/app.js"></script>
+<script>
+// Update sidebar Gmail status after load
+(async function() {
+  try {
+    const res = await fetch('/api/settings');
+    const data = await res.json();
+    const email = data.gmail_email;
+    if (email) {
+      document.getElementById('sidebar-gmail').textContent = email;
+      document.getElementById('sidebar-gmail').style.color = '#16a34a';
+    }
+  } catch {}
+})();
+</script>
+</body>
+</html>
